@@ -31,6 +31,7 @@ export type ClientRow = {
   uf?: string | null;
   cidade?: string | null;
   bairro?: string | null;
+  endereco?: string | null;
   // Comunicação / atendimento
   emojis?: string | null;
   entrega?: string | null;
@@ -44,6 +45,12 @@ export type ClientRow = {
   pode_agendar?: boolean | null;
   transferir_humano?: boolean | null;
   receber_reclamacoes?: boolean | null;
+  pode_enviar_catalogo?: boolean | null;
+  focar_negocio?: boolean | null;
+  pode_enviar_endereco?: boolean | null;
+  qualificar_lead?: boolean | null;
+  coletar_contato?: boolean | null;
+  pedir_avaliacao?: boolean | null;
   updated_at?: string | null;
 };
 
@@ -88,6 +95,7 @@ export function clientParaConfig(row: ClientRow | null): ConfigIA {
     uf: row.uf ?? CONFIG_PADRAO.uf,
     cidade: row.cidade ?? "",
     bairro: row.bairro ?? "",
+    endereco: row.endereco ?? "",
     tom: TOM_PARA_UI[(row.tone ?? "").toLowerCase()] ?? "amigavel",
     emojis,
     nome_ia: row.assistant_name ?? "",
@@ -111,6 +119,12 @@ export function clientParaConfig(row: ClientRow | null): ConfigIA {
     perguntar_nome: row.collect_data ?? false,
     transferir_humano: row.transferir_humano ?? CONFIG_PADRAO.transferir_humano,
     receber_reclamacoes: row.receber_reclamacoes ?? CONFIG_PADRAO.receber_reclamacoes,
+    pode_enviar_catalogo: row.pode_enviar_catalogo ?? CONFIG_PADRAO.pode_enviar_catalogo,
+    focar_negocio: row.focar_negocio ?? CONFIG_PADRAO.focar_negocio,
+    pode_enviar_endereco: row.pode_enviar_endereco ?? CONFIG_PADRAO.pode_enviar_endereco,
+    qualificar_lead: row.qualificar_lead ?? CONFIG_PADRAO.qualificar_lead,
+    coletar_contato: row.coletar_contato ?? CONFIG_PADRAO.coletar_contato,
+    pedir_avaliacao: row.pedir_avaliacao ?? CONFIG_PADRAO.pedir_avaliacao,
     ativa: row.ia_active ?? false,
     numero_whatsapp: row.evolution_instance ?? null,
   };
@@ -124,6 +138,7 @@ export function configParaClient(cfg: ConfigIA): ClientRow {
     uf: cfg.uf,
     cidade: cfg.cidade || null,
     bairro: cfg.bairro || null,
+    endereco: cfg.endereco || null,
     tone: cfg.tom,
     emojis: cfg.emojis,
     assistant_name: cfg.nome_ia || null,
@@ -145,6 +160,12 @@ export function configParaClient(cfg: ConfigIA): ClientRow {
     collect_data: cfg.perguntar_nome,
     transferir_humano: cfg.transferir_humano,
     receber_reclamacoes: cfg.receber_reclamacoes,
+    pode_enviar_catalogo: cfg.pode_enviar_catalogo,
+    focar_negocio: cfg.focar_negocio,
+    pode_enviar_endereco: cfg.pode_enviar_endereco,
+    qualificar_lead: cfg.qualificar_lead,
+    coletar_contato: cfg.coletar_contato,
+    pedir_avaliacao: cfg.pedir_avaliacao,
     ia_active: cfg.ativa,
     updated_at: new Date().toISOString(),
   };

@@ -109,13 +109,6 @@ export function EditorIA({ inicial }: { inicial: ConfigIA }) {
     }
   }
 
-  // Prévia ao vivo: aplica as variáveis na saudação.
-  const nomeIaPreview = cfg.nome_ia || "sua assistente";
-  const saudacaoPreview = cfg.msg_saudacao
-    .replace(/{nome_negocio}/g, cfg.nome_negocio || "seu negócio")
-    .replace(/{nome_ia}/g, nomeIaPreview)
-    .replace(/{nome_cliente}/g, "");
-
   return (
     <>
       <div className={painel.topbar}>
@@ -386,6 +379,24 @@ export function EditorIA({ inicial }: { inicial: ConfigIA }) {
                 </div>
               </div>
             )}
+
+            <div className={`${styles.row} ${styles.rowSingle}`} style={{ marginTop: 16 }}>
+              <div className={styles.field}>
+                <label>
+                  Endereço <span className={styles.optional}>(opcional)</span>
+                </label>
+                <p className={styles.hint}>
+                  A IA envia quando o cliente perguntar onde você fica — requer a
+                  permissão &quot;Enviar endereço e localização&quot; mais abaixo.
+                </p>
+                <input
+                  className={styles.input}
+                  value={cfg.endereco}
+                  placeholder="Ex: Rua das Flores, 123 — Centro"
+                  onChange={(e) => set("endereco", e.target.value)}
+                />
+              </div>
+            </div>
           </div>
         </section>
 
@@ -526,55 +537,6 @@ export function EditorIA({ inicial }: { inicial: ConfigIA }) {
           </div>
         </section>
 
-        {/* 4. MENSAGENS */}
-        <section className={styles.card}>
-          <div className={styles.cardHead}>
-            <div className={styles.ico}><Icon name="chat" size={19} /></div>
-            <div className={styles.cardHeadText}>
-              <h2>Mensagens principais</h2>
-              <p>Use as variáveis em chave para personalizar</p>
-            </div>
-          </div>
-          <div className={styles.cardBody}>
-            <div className={styles.msgBlock}>
-              <span className={styles.msgLabel}>Saudação (primeira mensagem)</span>
-              <textarea
-                className={styles.textarea}
-                rows={2}
-                value={cfg.msg_saudacao}
-                onChange={(e) => set("msg_saudacao", e.target.value)}
-              />
-              <div className={styles.vars}>
-                <span className={styles.varChip}>{"{nome_negocio}"}</span>
-                <span className={styles.varChip}>{"{nome_ia}"}</span>
-                <span className={styles.varChip}>{"{nome_cliente}"}</span>
-              </div>
-            </div>
-            <div className={styles.msgBlock}>
-              <span className={styles.msgLabel}>Fora do horário</span>
-              <textarea
-                className={styles.textarea}
-                rows={2}
-                value={cfg.msg_fora_horario}
-                onChange={(e) => set("msg_fora_horario", e.target.value)}
-              />
-              <div className={styles.vars}>
-                <span className={styles.varChip}>{"{nome_negocio}"}</span>
-                <span className={styles.varChip}>{"{horario_funcionamento}"}</span>
-              </div>
-            </div>
-            <div className={styles.msgBlock}>
-              <span className={styles.msgLabel}>Encerramento</span>
-              <textarea
-                className={styles.textarea}
-                rows={2}
-                value={cfg.msg_encerramento}
-                onChange={(e) => set("msg_encerramento", e.target.value)}
-              />
-            </div>
-          </div>
-        </section>
-
         {/* 5. COMPORTAMENTO */}
         <section className={styles.card}>
           <div className={styles.cardHead}>
@@ -591,6 +553,12 @@ export function EditorIA({ inicial }: { inicial: ConfigIA }) {
               { k: "perguntar_nome", t: "Perguntar o nome do cliente", s: "Personaliza o atendimento" },
               { k: "transferir_humano", t: "Chamar atendente humano quando necessário", s: "Transfere casos que ela não resolve" },
               { k: "receber_reclamacoes", t: "Receber reclamações pelo chat", s: "Desligue para redirecionar ao telefone" },
+              { k: "pode_enviar_catalogo", t: "Enviar a tabela de preços / cardápio", s: "Quando pedirem, manda sua lista completa de uma vez" },
+              { k: "focar_negocio", t: "Manter o foco no negócio", s: "Não entra em assuntos fora do atendimento" },
+              { k: "pode_enviar_endereco", t: "Enviar endereço e localização", s: "Responde onde você fica quando perguntarem" },
+              { k: "qualificar_lead", t: "Qualificar o cliente", s: "Faz 1–2 perguntas para entender a necessidade" },
+              { k: "coletar_contato", t: "Coletar contato (telefone / e-mail)", s: "Pede um contato para retornar quando precisar" },
+              { k: "pedir_avaliacao", t: "Pedir avaliação ao final", s: "Convida o cliente a avaliar o atendimento" },
             ].map((row) => (
               <div key={row.k} className={styles.toggleRow}>
                 <div className={styles.toggleInfo}>
@@ -613,35 +581,6 @@ export function EditorIA({ inicial }: { inicial: ConfigIA }) {
           </div>
         </section>
 
-        {/* PRÉVIA */}
-        <section className={styles.card}>
-          <div className={styles.cardHead}>
-            <div className={styles.ico}><Icon name="eye" size={19} /></div>
-            <div className={styles.cardHeadText}>
-              <h2>Prévia do atendimento</h2>
-              <p>Como seu cliente vê no WhatsApp</p>
-            </div>
-          </div>
-          <div className={styles.cardBody}>
-            <div className={styles.previewChat}>
-              <div className={styles.previewHead}>
-                <div className={styles.waDot} />
-                {cfg.nome_negocio || "Seu negócio"}
-                {cfg.nome_ia ? ` · ${cfg.nome_ia}` : ""}
-              </div>
-              <div className={styles.previewMsgs}>
-                <div className={`${styles.msg} ${styles.msgC}`}>
-                  Oi, qual o horário de vocês?
-                  <div className={styles.msgMeta}>14:22</div>
-                </div>
-                <div className={`${styles.msg} ${styles.msgIa}`}>
-                  {saudacaoPreview}
-                  <div className={styles.msgMeta}>14:22 ✓✓</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
       </div>
 
       <div className={styles.saveBar}>

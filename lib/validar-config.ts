@@ -87,6 +87,7 @@ export function validarConfig(entrada: unknown): ResultadoValidacao {
     uf,
     cidade: str(e.cidade, LIM.curto),
     bairro: str(e.bairro, LIM.curto),
+    endereco: str(e.endereco, LIM.medio),
     tom: umDe(e.tom, TONS, "amigavel") as ConfigIA["tom"],
     emojis: umDe(e.emojis, EMOJIS, "moderado") as ConfigIA["emojis"],
     nome_ia: str(e.nome_ia, LIM.curto),
@@ -108,6 +109,12 @@ export function validarConfig(entrada: unknown): ResultadoValidacao {
     perguntar_nome: bool(e.perguntar_nome, false),
     transferir_humano: bool(e.transferir_humano, true),
     receber_reclamacoes: bool(e.receber_reclamacoes, false),
+    pode_enviar_catalogo: bool(e.pode_enviar_catalogo, true),
+    focar_negocio: bool(e.focar_negocio, true),
+    pode_enviar_endereco: bool(e.pode_enviar_endereco, false),
+    qualificar_lead: bool(e.qualificar_lead, false),
+    coletar_contato: bool(e.coletar_contato, false),
+    pedir_avaliacao: bool(e.pedir_avaliacao, false),
     ativa: bool(e.ativa, false),
     numero_whatsapp:
       typeof e.numero_whatsapp === "string"

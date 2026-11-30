@@ -8,6 +8,7 @@ export type ConfigIA = {
   uf: string;
   cidade: string;
   bairro: string;
+  endereco: string;
   // Tom
   tom: "amigavel" | "profissional" | "direto" | "sofisticado";
   emojis: "moderado" | "bastante" | "nenhum";
@@ -37,6 +38,12 @@ export type ConfigIA = {
   perguntar_nome: boolean;
   transferir_humano: boolean;
   receber_reclamacoes: boolean;
+  pode_enviar_catalogo: boolean;
+  focar_negocio: boolean;
+  pode_enviar_endereco: boolean;
+  qualificar_lead: boolean;
+  coletar_contato: boolean;
+  pedir_avaliacao: boolean;
   // Estado
   ativa: boolean;
   numero_whatsapp: string | null;
@@ -58,6 +65,7 @@ export const CONFIG_PADRAO: ConfigIA = {
   uf: "RS",
   cidade: "",
   bairro: "",
+  endereco: "",
   tom: "amigavel",
   emojis: "moderado",
   nome_ia: "",
@@ -90,6 +98,12 @@ export const CONFIG_PADRAO: ConfigIA = {
   perguntar_nome: false,
   transferir_humano: true,
   receber_reclamacoes: false,
+  pode_enviar_catalogo: true,
+  focar_negocio: true,
+  pode_enviar_endereco: false,
+  qualificar_lead: false,
+  coletar_contato: false,
+  pedir_avaliacao: false,
   ativa: false,
   numero_whatsapp: null,
 };
