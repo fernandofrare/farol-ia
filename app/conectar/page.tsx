@@ -34,6 +34,8 @@ export default function ConectarPage() {
   const [erro, setErro] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [sdkPronto, setSdkPronto] = useState(false);
+  const [guiaMeta, setGuiaMeta] = useState(false);
+  const [guiaEnviado, setGuiaEnviado] = useState(false);
   const sessionInfo = useRef<{ waba_id?: string; phone_number_id?: string }>({});
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -48,6 +50,17 @@ export default function ConectarPage() {
       setEstado("novo");
     }
   }, []);
+
+  // "Não tenho conta Meta": abre o guia na tela e reenvia por e-mail (best-effort).
+  async function abrirGuiaMeta() {
+    setGuiaMeta(true);
+    try {
+      const r = await fetch("/api/conectar/guia-meta", { method: "POST" });
+      if (r.ok) setGuiaEnviado(true);
+    } catch {
+      /* o guia já está aberto na tela; o reenvio é best-effort */
+    }
+  }
 
   useEffect(() => {
     (async () => {
@@ -233,7 +246,33 @@ export default function ConectarPage() {
               <p style={{ color: "var(--muted)", fontSize: 12, marginTop: 12, textAlign: "center" }}>
                 Ao continuar, você cria (ou usa) a sua conta no WhatsApp Business pela Meta. A Farol opera o atendimento em seu nome, pela API oficial.
               </p>
+
+              <button
+                type="button"
+                onClick={abrirGuiaMeta}
+                style={{ marginTop: 14, width: "100%", background: "transparent", border: "1px solid var(--line)", borderRadius: 10, padding: "11px", color: "var(--muted)", fontSize: 13.5, cursor: "pointer" }}
+              >
+                Não tenho conta Meta Business
+              </button>
             </>
+          )}
+
+          {guiaMeta && (
+            <div style={{ marginTop: 16, background: "var(--bg-soft)", border: "1px solid var(--line)", borderRadius: 12, padding: "16px 16px 18px" }}>
+              <h3 style={{ fontSize: 15, margin: "0 0 8px" }}>Criar sua conta Meta Business — passo a passo</h3>
+              <p style={{ fontSize: 13, color: "var(--muted)", margin: "0 0 10px", lineHeight: 1.6 }}>
+                A <b>Farol IA é parceira oficial da Meta</b> e trabalha com a <b>API oficial</b> do WhatsApp Business. Criar a sua própria conta Meta é um processo simples e guiado — e é o que mantém o seu número e os seus dados sob a sua titularidade.
+              </p>
+              {/* GUIA PASSO-A-PASSO: conteúdo detalhado (com as telas reais da Meta) entra aqui. */}
+              <ol style={{ fontSize: 13.5, color: "var(--text)", paddingLeft: 18, margin: "0 0 12px", lineHeight: 1.6 }}>
+                <li>Em breve: o passo a passo completo, com cada tela e botão da Meta.</li>
+              </ol>
+              <p style={{ fontSize: 12.5, color: "var(--muted)", margin: 0 }}>
+                {guiaEnviado
+                  ? "Enviamos este guia também para o seu e-mail, para você seguir com calma."
+                  : "Você também vai receber este guia por e-mail."}
+              </p>
+            </div>
           )}
 
           <div style={{ marginTop: 18, textAlign: "center" }}>

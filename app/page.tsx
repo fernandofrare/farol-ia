@@ -102,7 +102,7 @@ export default function LandingPage() {
           <div className="steps" style={{ marginTop: 44 }}>
             <div className="step"><span className="num">01</span><div className="step-body"><h3>Você entra e acessa o painel</h3><p>Cadastro simples, sem contrato. Em segundos você já está dentro do painel.</p></div><span className="time">2 minutos</span></div>
             <div className="step"><span className="num">02</span><div className="step-body"><h3>Responde o questionário do seu negócio</h3><p>Horários, serviços, preços, tom de voz. Você faz uma vez, a IA nunca esquece.</p></div><span className="time">15 minutos</span></div>
-            <div className="step"><span className="num">03</span><div className="step-body"><h3>Conecta um número dedicado</h3><p>Um número novo e exclusivo do seu atendimento, pronto para receber mensagens.</p></div><span className="time">5 minutos</span></div>
+            <div className="step"><span className="num">03</span><div className="step-body"><h3>Conecta seu WhatsApp</h3><p>Você conecta o número do atendimento pela sua conta Meta e já começa a receber mensagens.</p></div><span className="time">5 minutos</span></div>
             <div className="step"><span className="num">04</span><div className="step-body"><h3>A IA atende, você acompanha</h3><p>Cada conversa no painel em tempo real. Você ajusta e assume quando precisar.</p></div><span className="time">Ativo hoje</span></div>
           </div>
         </div>
@@ -128,22 +128,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="faq">
-        <div className="wrap">
-          <p className="sec-eyebrow">Dúvidas</p>
-          <h2 className="sec-title">Perguntas frequentes</h2>
-          <div className="faq" style={{ marginTop: 44 }}>
-            <details><summary>Preciso entender de tecnologia para usar?</summary><div className="ans">Não. O processo inteiro foi desenhado para quem nunca mexeu com IA. Você responde um questionário simples e a gente conecta seu número — se você sabe usar WhatsApp, você consegue usar a Farol IA.</div></details>
-            <details><summary>Preciso usar o meu número pessoal do WhatsApp?</summary><div className="ans">Recomendamos usar um número novo e dedicado ao atendimento — com um SIM ou e-SIM novo. Isso separa o profissional do pessoal, protege a sua conta pessoal e deixa a IA trabalhando em um número exclusivo do seu negócio. É rápido e barato ativar um número novo, e a gente te orienta no passo a passo.</div></details>
-            <details><summary>Quantas conversas estão incluídas?</summary><div className="ans">O plano inclui até 2.000 conversas por mês — mais do que suficiente para a grande maioria dos negócios. Se o seu volume crescer além disso, a gente conversa sobre um plano sob medida. Sem surpresa na fatura.</div></details>
-            <details><summary>Como eu acompanho o que a IA está fazendo?</summary><div className="ans">Tudo aparece no seu painel em tempo real. Você vê cada conversa, cada lead, cada métrica. Pode assumir o atendimento manualmente, ajustar qualquer resposta da IA, ou só observar o sistema trabalhando por você.</div></details>
-            <details><summary>E se a IA não souber responder algo?</summary><div className="ans">Quando a IA não sabe responder, ela informa o cliente com educação e transfere o atendimento para você. Você recebe um alerta no painel e assume a conversa diretamente, sem o cliente perceber a transição.</div></details>
-            <details><summary>Posso cancelar quando quiser?</summary><div className="ans">Sim. Sem contrato, sem multa, sem burocracia. Cancela pelo painel em menos de 2 minutos.</div></details>
-            <details><summary>Em quanto tempo começa a funcionar?</summary><div className="ans">A maioria dos clientes ativa em menos de 1 hora. O prazo máximo é 24 horas após o questionário e a conexão do número.</div></details>
-          </div>
-        </div>
-      </section>
-
       <section id="parceiro" style={{ background: "var(--bg-soft)", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
         <div className="wrap">
           <p className="sec-eyebrow" style={{ color: "#35b06a" }}>Programa Parceiro</p>
@@ -163,6 +147,22 @@ export default function LandingPage() {
           <p>Atendimento 24h · Painel completo · Pronto em menos de 24 horas.</p>
           <div className="hero-cta" style={{ justifyContent: "center" }}>
             <Link href="/cadastro" className="btn btn-primary">Começar por R$47 no 1º mês →</Link>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div className="wrap">
+          <p className="sec-eyebrow">Dúvidas</p>
+          <h2 className="sec-title">Perguntas frequentes</h2>
+          <div className="faq" style={{ marginTop: 44 }}>
+            <details><summary>Preciso entender de tecnologia para usar?</summary><div className="ans">Não. O processo inteiro foi desenhado para quem nunca mexeu com IA. Você responde um questionário simples e a gente conecta seu número — se você sabe usar WhatsApp, você consegue usar a Farol IA.</div></details>
+            <details><summary>Preciso usar o meu número pessoal do WhatsApp?</summary><div className="ans">Pode usar o número que preferir — inclusive o número de WhatsApp que a sua empresa já usa. Ao conectar, esse número passa a ser atendido pela IA da Farol no lugar do app do WhatsApp; o resto do seu celular continua normal. Só se você quiser manter um WhatsApp manual em paralelo é que recomendamos um número novo e dedicado ao atendimento — e, nesse caso, a gente te orienta no passo a passo.</div></details>
+            <details><summary>Quantas mensagens estão incluídas?</summary><div className="ans">O plano inclui até 10.000 mensagens por mês — mais do que suficiente para a grande maioria dos negócios. Se o seu volume crescer além disso, a gente conversa sobre um plano sob medida. Sem surpresa na fatura.</div></details>
+            <details><summary>Como eu acompanho o que a IA está fazendo?</summary><div className="ans">Tudo aparece no seu painel em tempo real. Você vê cada conversa, cada lead, cada métrica. Pode assumir o atendimento manualmente, ajustar qualquer resposta da IA, ou só observar o sistema trabalhando por você.</div></details>
+            <details><summary>E se a IA não souber responder algo?</summary><div className="ans">Quando a IA não sabe responder, ela informa o cliente com educação e transfere o atendimento para você. Você recebe um alerta no painel e assume a conversa diretamente, sem o cliente perceber a transição.</div></details>
+            <details><summary>Posso cancelar quando quiser?</summary><div className="ans">Sim. Sem contrato, sem multa, sem burocracia. Cancela pelo painel em menos de 2 minutos.</div></details>
+            <details><summary>Em quanto tempo começa a funcionar?</summary><div className="ans">A maioria dos clientes ativa em menos de 1 hora. O prazo máximo é 24 horas após o questionário e a conexão do número.</div></details>
           </div>
         </div>
       </section>
