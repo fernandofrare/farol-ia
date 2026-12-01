@@ -65,14 +65,14 @@ export default function LandingPage() {
           <h1>Pare de perder cliente no <span className="wa-word">WhatsApp</span> <em>enquanto você dorme.</em></h1>
           <p className="lead">Uma IA treinada no seu negócio responde, qualifica e agenda 24 horas por dia. Sem você precisar entender de tecnologia.</p>
           <div className="hero-cta">
-            <Link href="/cadastro" className="btn btn-primary">Quero testar 1 semana grátis →</Link>
+            <Link href="/cadastro" className="btn btn-primary">Começar por R$47 no 1º mês →</Link>
           </div>
-          <p className="sub" style={{ marginTop: 14, fontSize: 13 }}>7 dias grátis, sem cartão · Ativo em até 24h · Sem fidelidade</p>
+          <p className="sub" style={{ marginTop: 14, fontSize: 13 }}>1º mês por R$47, depois R$247/mês · Ativo em até 24h · Sem fidelidade</p>
         </div>
         <div className="trust">
           <div className="wrap trust-inner">
             <span>Ativo em até 24 horas</span>
-            <span>7 dias grátis, sem cartão</span>
+            <span>1º mês por R$47</span>
             <span>Sem contrato de fidelidade</span>
             <span>Sem taxa de instalação</span>
             <span>IA de ponta do mercado</span>
@@ -116,7 +116,7 @@ export default function LandingPage() {
             <table>
               <thead><tr><th></th><th>Outras soluções do mercado</th><th className="col-us">Farol IA</th></tr></thead>
               <tbody>
-                <tr><td>Teste grátis</td><td className="no">Raro — e quase sempre exige cartão</td><td className="col-us yes">7 dias, sem cartão</td></tr>
+                <tr><td>Pra começar</td><td className="no">Caro desde o 1º mês</td><td className="col-us yes">1º mês por R$47</td></tr>
                 <tr><td>Taxa de instalação</td><td className="no">R$800 a R$1.500</td><td className="col-us yes">Zero</td></tr>
                 <tr><td>Tempo de instalação</td><td className="no">7 a 15 dias</td><td className="col-us yes">Menos de 24h</td></tr>
                 <tr><td>Mensalidade</td><td className="no">Acima de R$400</td><td className="col-us yes">Mensalidade única e fixa, sem surpresa</td></tr>
@@ -162,7 +162,7 @@ export default function LandingPage() {
           <h2>Seu negócio com a tecnologia <em>que ele sempre mereceu ter.</em></h2>
           <p>Atendimento 24h · Painel completo · Pronto em menos de 24 horas.</p>
           <div className="hero-cta" style={{ justifyContent: "center" }}>
-            <Link href="/cadastro" className="btn btn-primary">Quero testar 1 semana grátis →</Link>
+            <Link href="/cadastro" className="btn btn-primary">Começar por R$47 no 1º mês →</Link>
           </div>
         </div>
       </section>

@@ -95,9 +95,9 @@ export default function CadastroPage() {
       </div>
 
       <div style={card}>
-        <h1 style={{ fontSize: 24, marginBottom: 4 }}>Comece sua semana grátis</h1>
+        <h1 style={{ fontSize: 24, marginBottom: 4 }}>Comece por R$47 no primeiro mês</h1>
         <p style={{ color: "var(--muted)", fontSize: 14, marginBottom: 20 }}>
-          Ativo em até 24h · Cancele na 1ª semana e não pague nada.
+          Ativo em até 24h · R$47 no 1º mês, depois R$247/mês · Sem fidelidade.
         </p>
 
         {erro && (
@@ -199,7 +199,7 @@ export default function CadastroPage() {
           <label style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 12.5, color: "var(--muted)", margin: "6px 0 18px" }}>
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} style={{ marginTop: 3 }} />
             <span>
-              Concordo em iniciar 1 semana grátis. Após o período, autorizo a cobrança automática de <b>R$247/mês</b> no cartão informado, podendo cancelar a qualquer momento pelo painel. Li os{" "}
+              Autorizo a cobrança de <b>R$47 no primeiro mês</b> e, a partir do segundo mês, a cobrança automática de <b>R$247/mês</b> no cartão informado, podendo cancelar a qualquer momento pelo painel. Li os{" "}
               <Link href="/termos">Termos</Link> e a <Link href="/privacidade">Privacidade</Link>.
             </span>
           </label>
@@ -210,7 +210,7 @@ export default function CadastroPage() {
             disabled={enviando}
             style={{ width: "100%", padding: "13px", borderRadius: 10, fontSize: 15, cursor: "pointer" }}
           >
-            {enviando ? "Criando sua conta..." : "Começar 1 semana grátis →"}
+            {enviando ? "Criando sua conta..." : "Pagar R$47 e começar →"}
           </button>
         </form>
 

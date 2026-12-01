@@ -207,9 +207,10 @@ export default function TermosPage() {
           <h2>8. Planos, pagamento e cancelamento</h2>
           <p>
             O serviço é oferecido por assinatura mensal, sem fidelidade e sem
-            taxa de instalação, com um período de teste gratuito de 7 dias. Os
-            valores e condições vigentes são os informados no site no momento da
-            contratação. As tarifas de mensagem da Meta não estão incluídas na
+            taxa de instalação. A primeira mensalidade é cobrada em condição
+            promocional (atualmente R$47) e, a partir do segundo mês, aplica-se o
+            valor vigente informado no site no momento da contratação (atualmente
+            R$247 por mês). As tarifas de mensagem da Meta não estão incluídas na
             assinatura e são pagas por você diretamente à Meta. A Farol IA pode
             reajustar o valor da assinatura periodicamente, a seu critério, em
             razão de custos de mercado, variação de tributos e custos operacionais

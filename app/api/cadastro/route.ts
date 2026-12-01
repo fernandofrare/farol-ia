@@ -149,7 +149,26 @@ export async function POST(request: Request) {
     const cust = await custResp.json();
     if (!custResp.ok) throw new Error(cust?.errors?.[0]?.description || "Asaas customer");
 
-    // 3b. Assinatura com trial: nextDueDate = hoje + 7 dias (1ª cobrança automática lá).
+    // 3b. 1ª mensalidade promocional: cobrança avulsa de R$47 hoje.
+    const primeiraResp = await fetch(`${ASAAS_BASE}/payments`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", access_token: ASAAS_KEY },
+      body: JSON.stringify({
+        customer: cust.id,
+        billingType: "CREDIT_CARD",
+        value: 47,
+        dueDate: new Date().toISOString().slice(0, 10),
+        description: "Farol IA — 1º mês (promocional)",
+      }),
+    });
+    const primeira = await primeiraResp.json();
+    if (!primeiraResp.ok) throw new Error(primeira?.errors?.[0]?.description || "Asaas 1a cobranca");
+
+    // 3c. Assinatura R$247/mês a partir do 2º mês (nextDueDate = hoje + 1 mês).
+    // TODO(sandbox): garantir que o cartão da 1ª cobrança seja tokenizado e
+    // reaproveitado pela assinatura (creditCardToken) p/ cobrar automático.
+    const proxCobranca = new Date();
+    proxCobranca.setMonth(proxCobranca.getMonth() + 1);
     const subResp = await fetch(`${ASAAS_BASE}/subscriptions`, {
       method: "POST",
       headers: { "Content-Type": "application/json", access_token: ASAAS_KEY },
@@ -158,12 +177,12 @@ export async function POST(request: Request) {
         billingType: "CREDIT_CARD",
         value: 247,
         cycle: "MONTHLY",
-        nextDueDate: trialAte.toISOString().slice(0, 10),
-        description: "Farol IA — assinatura mensal (após 1 semana grátis)",
+        nextDueDate: proxCobranca.toISOString().slice(0, 10),
+        description: "Farol IA — assinatura mensal (após 1º mês promocional de R$47)",
       }),
     });
     const sub = await subResp.json();
-    if (!subResp.ok) throw new Error(sub?.errors?.[0]?.description || "Asaas subscription");
+    if (!subResp.ok) throw new Error(sub?.errors?.[0]?.description || "Asaas assinatura");
 
     // Guarda os IDs no clients.
     await supabase
@@ -173,7 +192,7 @@ export async function POST(request: Request) {
 
     // URL onde o cliente informa o cartão (checkout hospedado do Asaas).
     // CONFIRMAR no sandbox qual campo vem (invoiceUrl da 1ª cobrança / paymentLink).
-    const checkoutUrl = sub.paymentLink || sub.invoiceUrl || null;
+    const checkoutUrl = primeira.invoiceUrl || sub.paymentLink || sub.invoiceUrl || null;
     return NextResponse.json({ ok: true, checkoutUrl });
   } catch (e) {
     console.error("[cadastro] asaas:", e instanceof Error ? e.message : e);
