@@ -7,7 +7,7 @@ export const metadata = {
 };
 
 export default function PrivacidadePage() {
-  const atualizacao = "17 de junho de 2026";
+  const atualizacao = "30 de novembro de 2026";
 
   return (
     <main className="legal">
@@ -45,7 +45,7 @@ export default function PrivacidadePage() {
               <strong>Você (cliente contratante)</strong> é o{" "}
               <strong>controlador</strong> dos dados dos seus próprios clientes.
               Você decide por que e como esses dados são tratados no seu
-              atendimento.
+              atendimento, e é o titular da sua Conta do WhatsApp Business.
             </li>
             <li>
               <strong>A Farol IA</strong> atua como{" "}
@@ -58,11 +58,30 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="legal-sec">
-          <h2>2. Dados que coletamos</h2>
+          <h2>2. Como a conexão com o WhatsApp funciona</h2>
+          <p>
+            A Farol IA conecta-se ao WhatsApp pela API oficial da Meta (WhatsApp
+            Business Platform), atuando como Provedor de Tecnologia. A Conta do
+            WhatsApp Business (WABA) é criada e de titularidade sua. As mensagens
+            trocadas no seu atendimento transitam pela infraestrutura oficial da
+            Meta, que atua como plataforma de mensageria e trata esses dados
+            conforme as próprias políticas, descritas nos termos da Meta.
+          </p>
+        </section>
+
+        <section className="legal-sec">
+          <h2>3. Dados que coletamos</h2>
           <p>
             <strong>Dados de cadastro do cliente contratante:</strong> nome,
             e-mail, telefone, dados do negócio (nome, segmento, horários, formas
-            de pagamento) e dados necessários à cobrança quando aplicável.
+            de pagamento), CNPJ/CPF e razão social quando aplicável, e dados
+            necessários à cobrança.
+          </p>
+          <p>
+            <strong>Dados de conexão com a Meta:</strong> identificadores da sua
+            Conta do WhatsApp Business (WABA) e do número conectado, e as
+            credenciais de acesso fornecidas pela Meta para operar o atendimento
+            em seu nome, armazenadas de forma segregada e protegida.
           </p>
           <p>
             <strong>Dados de atendimento (em nome do cliente):</strong> número de
@@ -78,7 +97,7 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="legal-sec">
-          <h2>3. Para que usamos os dados</h2>
+          <h2>4. Para que usamos os dados</h2>
           <ul>
             <li>fornecer e operar o atendimento automatizado por WhatsApp;</li>
             <li>gerar respostas da inteligência artificial conforme a sua configuração;</li>
@@ -94,12 +113,13 @@ export default function PrivacidadePage() {
             no legítimo interesse de segurança do serviço e no cumprimento das políticas da
             Meta. Alertas internos podem ser revisados pela nossa equipe exclusivamente
             para fins de segurança e de aplicação dos Termos. Não usamos o conteúdo das
-            conversas para outras finalidades.
+            conversas para outras finalidades, nem para treinar modelos de inteligência
+            artificial.
           </p>
         </section>
 
         <section className="legal-sec">
-          <h2>4. Bases legais</h2>
+          <h2>5. Bases legais</h2>
           <p>
             O tratamento se apoia, conforme o caso, na execução do contrato, no
             cumprimento de obrigação legal, no legítimo interesse para segurança
@@ -110,13 +130,18 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="legal-sec">
-          <h2>5. Compartilhamento e operadores subcontratados</h2>
+          <h2>6. Compartilhamento e operadores subcontratados</h2>
           <p>
             Para operar o serviço, utilizamos fornecedores de tecnologia que
             tratam dados em nosso nome, sob obrigações de confidencialidade e
             segurança, incluindo:
           </p>
           <ul>
+            <li>
+              <strong>Meta Platforms</strong> — plataforma oficial de mensageria
+              do WhatsApp (WhatsApp Business Platform), por onde transitam as
+              mensagens do seu atendimento;
+            </li>
             <li>
               <strong>Anthropic</strong> — processamento das mensagens pela
               inteligência artificial para gerar respostas;
@@ -145,7 +170,7 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="legal-sec">
-          <h2>6. Transferência internacional</h2>
+          <h2>7. Transferência internacional</h2>
           <p>
             Alguns dos fornecedores acima podem processar dados fora do Brasil.
             Nesses casos, buscamos garantir que a transferência ocorra com
@@ -154,7 +179,7 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="legal-sec">
-          <h2>7. Por quanto tempo guardamos</h2>
+          <h2>8. Por quanto tempo guardamos</h2>
           <p>
             Mantemos os dados pelo tempo necessário às finalidades descritas e ao
             cumprimento de obrigações legais. Dados de atendimento permanecem
@@ -165,7 +190,7 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="legal-sec">
-          <h2>8. Segurança</h2>
+          <h2>9. Segurança</h2>
           <p>
             Adotamos medidas técnicas e organizacionais para proteger os dados,
             incluindo controle de acesso, segregação por cliente no banco de
@@ -176,7 +201,7 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="legal-sec">
-          <h2>9. Seus direitos</h2>
+          <h2>10. Seus direitos</h2>
           <p>
             Nos termos da LGPD, o titular de dados pode solicitar confirmação de
             tratamento, acesso, correção, anonimização, portabilidade,
@@ -189,7 +214,7 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="legal-sec">
-          <h2>10. Encarregado pelo tratamento de dados (DPO)</h2>
+          <h2>11. Encarregado pelo tratamento de dados (DPO)</h2>
           <p>
             O contato do encarregado pelo tratamento de dados pessoais é o
             e-mail <strong>contato@farolia.store</strong>. Por esse canal você
@@ -198,7 +223,7 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="legal-sec">
-          <h2>11. Alterações</h2>
+          <h2>12. Alterações</h2>
           <p>
             Esta Política pode ser atualizada para refletir mudanças no serviço
             ou na legislação. Alterações relevantes serão comunicadas pelos
