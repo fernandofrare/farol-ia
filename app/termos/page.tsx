@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 export default function TermosPage() {
-  const atualizacao = "17 de junho de 2026";
+  const atualizacao = "30 de novembro de 2026";
 
   return (
     <main className="legal">
@@ -26,9 +26,9 @@ export default function TermosPage() {
             utilização da nossa plataforma de atendimento automatizado por
             WhatsApp com inteligência artificial. Ao contratar ou usar o
             serviço, você concorda integralmente com as condições abaixo. Leia
-            com atenção — especialmente os itens 4 e 7, que tratam de
-            responsabilidades sobre o número de WhatsApp e dos limites do
-            serviço.
+            com atenção — especialmente os itens 3, 4 e 7, que tratam da
+            conexão oficial com o WhatsApp, das suas responsabilidades e dos
+            limites do serviço.
           </p>
         </div>
 
@@ -48,47 +48,65 @@ export default function TermosPage() {
           <p>
             A Farol IA fornece um assistente de inteligência artificial que
             responde automaticamente, em seu nome, às mensagens recebidas no seu
-            WhatsApp. O assistente é configurado por você e responde apenas a
-            contatos que iniciaram a conversa. O serviço inclui painel de
-            configuração, registro de conversas e ferramentas de gestão de
+            WhatsApp Business. O assistente é configurado por você e responde
+            apenas a contatos que iniciaram a conversa. O serviço inclui painel
+            de configuração, registro de conversas e ferramentas de gestão de
             contatos.
+          </p>
+          <p>
+            A conexão com o WhatsApp é feita por meio da{" "}
+            <strong>WhatsApp Business Platform (API oficial da Meta)</strong>,
+            conforme descrito no item 3.
           </p>
         </section>
 
         <section className="legal-sec legal-highlight">
-          <h2>3. Uso de tecnologia não oficial do WhatsApp</h2>
+          <h2>3. Conexão oficial com o WhatsApp (Provedor de Tecnologia)</h2>
           <p>
-            <strong>
-              Leia este item com especial atenção antes de contratar.
-            </strong>
+            A Farol IA conecta-se ao WhatsApp exclusivamente pela{" "}
+            <strong>API oficial do WhatsApp Business (Cloud API)</strong>{" "}
+            fornecida pela Meta Platforms, Inc. A Farol IA atua como{" "}
+            <strong>Provedor de Tecnologia (Tech Provider)</strong> perante a
+            Meta, e não como titular do seu número ou da sua conta.
           </p>
           <p>
-            A Farol IA conecta-se ao WhatsApp por meio de uma integração não
-            oficial (baseada na tecnologia Evolution API), e não por meio da API
-            oficial do WhatsApp Business fornecida pela Meta Platforms, Inc. O
-            WhatsApp é uma marca da Meta, que não possui qualquer relação,
+            Durante a ativação, por meio de um fluxo oficial da Meta (Embedded
+            Signup), <strong>você cria e passa a ser titular</strong> da sua
+            própria Conta do WhatsApp Business (WABA) e do número conectado. A
+            Farol IA opera essa conta <strong>em seu nome e sob sua
+            autorização</strong>, para viabilizar o atendimento automatizado.
+          </p>
+          <p>
+            O uso do WhatsApp fica sujeito aos termos e às políticas da Meta,
+            incluindo as Políticas do WhatsApp Business e de Comércio. WhatsApp e
+            Meta são marcas da Meta Platforms, Inc., que não possui relação,
             patrocínio ou endosso com a Farol IA.
           </p>
           <p>
-            O uso de integrações não oficiais pode, em tese, contrariar os
-            termos de serviço do WhatsApp e resultar em medidas por parte da
-            Meta, incluindo o bloqueio temporário ou permanente do número
-            conectado. Ao contratar, você declara estar ciente dessa natureza e
-            dos riscos envolvidos, e opta livremente por utilizar o serviço
-            nessas condições.
+            As tarifas que a Meta cobra pelo envio e recebimento de mensagens
+            (conforme a tabela vigente da Meta) são de responsabilidade e
+            titularidade sua, pagas diretamente à Meta. A assinatura da Farol IA
+            é cobrada à parte e cobre o software e o processamento de inteligência
+            artificial.
           </p>
         </section>
 
         <section className="legal-sec legal-highlight">
-          <h2>4. Responsabilidade sobre o número de WhatsApp</h2>
+          <h2>4. Responsabilidade sobre a conta e o número de WhatsApp</h2>
           <p>
-            O número de WhatsApp conectado à plataforma é de sua exclusiva
-            titularidade e responsabilidade. Você é o único responsável por:
+            A Conta do WhatsApp Business (WABA) e o número conectados à plataforma
+            são de sua exclusiva titularidade e responsabilidade. Você é o único
+            responsável por:
           </p>
           <ul>
             <li>
               garantir que possui autorização para usar o número e para
               automatizar o atendimento nele;
+            </li>
+            <li>
+              cumprir os termos e as políticas da Meta e do WhatsApp Business,
+              incluindo as regras sobre modelos de mensagem (templates) e
+              qualidade do número;
             </li>
             <li>
               o conteúdo das configurações, mensagens e instruções fornecidas à
@@ -111,19 +129,22 @@ export default function TermosPage() {
         </section>
 
         <section className="legal-sec legal-highlight">
-          <h2>5. Isenção de responsabilidade por bloqueio de número</h2>
+          <h2>5. Decisões da Meta sobre a sua conta</h2>
           <p>
-            Considerando a natureza não oficial da integração descrita no item
-            3, a Farol IA <strong>não garante</strong> a continuidade ininterrupta
-            da conexão e <strong>não se responsabiliza</strong> por bloqueios,
-            suspensões, banimentos ou quaisquer restrições impostas pela Meta ou
-            pelo WhatsApp ao número conectado, ainda que decorrentes do uso do
-            serviço.
+            Ainda que a conexão seja feita pela API oficial, a Meta pode, a seu
+            critério e com base em suas próprias políticas, aplicar restrições,
+            suspensões ou banimentos à sua conta ou ao seu número — por exemplo,
+            em caso de baixa qualidade do número, denúncias de usuários ou
+            violação das políticas do WhatsApp Business.
           </p>
           <p>
-            Em caso de bloqueio, você poderá conectar um número reserva por meio
-            do painel, e suas configurações e histórico permanecerão
-            preservados. Eventuais prejuízos comerciais decorrentes da
+            A Farol IA <strong>não controla e não se responsabiliza</strong> por
+            decisões da Meta a respeito da sua conta, e{" "}
+            <strong>não garante</strong> a continuidade ininterrupta da conexão.
+            Como a conta é de sua titularidade, eventuais medidas da Meta ficam
+            restritas à sua própria conta, sem afetar os demais clientes da Farol
+            IA. Suas configurações e seu histórico no painel da Farol IA
+            permanecem preservados. Eventuais prejuízos comerciais decorrentes da
             indisponibilidade do número são de sua responsabilidade.
           </p>
         </section>
@@ -140,19 +161,22 @@ export default function TermosPage() {
             informações transmitidas automaticamente aos seus clientes.
           </p>
           <p>
-            Para reduzir o risco de bloqueio e tornar a conversa mais natural, o
-            sistema aguarda alguns segundos antes de responder cada mensagem.
-            Esse comportamento é intencional.
+            Para tornar a conversa mais natural, o sistema pode aguardar alguns
+            segundos antes de responder cada mensagem. Esse comportamento é
+            intencional. A Farol IA não realiza disparo em massa: o atendimento
+            é sempre uma resposta a quem inicia o contato.
           </p>
         </section>
 
         <section className="legal-sec legal-highlight">
           <h2>7. Limite de uso justo (fair use)</h2>
           <p>
-            O plano inclui um limite de uso justo de{" "}
-            <strong>2.000 conversas por mês</strong>. Uma conversa corresponde a
-            uma interação contínua com um mesmo contato. Esse limite é mais do
-            que suficiente para a ampla maioria das empresas e profissionais autônomos.
+            A assinatura inclui um limite de uso justo do processamento de
+            inteligência artificial de <strong>10.000 mensagens respondidas por
+            mês</strong>. Esse limite é mais do que suficiente para a ampla maioria
+            das empresas e profissionais autônomos. As tarifas de mensagem
+            cobradas pela Meta são separadas e pagas por você diretamente à Meta,
+            conforme o item 3.
           </p>
           <p>
             Caso o uso ultrapasse esse volume de forma recorrente, entraremos em
@@ -167,8 +191,7 @@ export default function TermosPage() {
             phishing, falsas cobranças ou falsos prêmios; se passar por outra pessoa,
             empresa, instituição financeira ou órgão público; oferta de produtos ou
             serviços ilícitos; ou qualquer conduta que viole a lei ou as políticas do
-            WhatsApp e da Meta. A Farol IA não oferece disparo em massa — o atendimento
-            é sempre em resposta a quem inicia o contato.
+            WhatsApp e da Meta.
           </p>
           <p>
             Havendo indício de uso ilícito ou fraudulento, poderemos{" "}
@@ -186,8 +209,15 @@ export default function TermosPage() {
             O serviço é oferecido por assinatura mensal, sem fidelidade e sem
             taxa de instalação, com um período de teste gratuito de 7 dias. Os
             valores e condições vigentes são os informados no site no momento da
-            contratação. Você pode cancelar a qualquer momento; o cancelamento
-            encerra a renovação seguinte e não gera multa.
+            contratação. As tarifas de mensagem da Meta não estão incluídas na
+            assinatura e são pagas por você diretamente à Meta. A Farol IA pode
+            reajustar o valor da assinatura periodicamente, a seu critério, em
+            razão de custos de mercado, variação de tributos e custos operacionais
+            e de fornecedores; os reajustes são comunicados com antecedência
+            razoável pelos canais oficiais e, caso você não concorde com o novo
+            valor, pode cancelar antes da sua vigência. Você pode cancelar a
+            qualquer momento; o cancelamento encerra a renovação seguinte e não
+            gera multa.
           </p>
         </section>
 
@@ -196,7 +226,7 @@ export default function TermosPage() {
           <p>
             Empenhamo-nos para manter o serviço disponível de forma contínua,
             mas ele pode sofrer interrupções por manutenção, falhas técnicas,
-            indisponibilidade de terceiros (incluindo o próprio WhatsApp) ou
+            indisponibilidade de terceiros (incluindo a própria Meta/WhatsApp) ou
             causas fora do nosso controle. O serviço é fornecido "no estado em
             que se encontra", sem garantias de resultado comercial específico.
           </p>
