@@ -199,7 +199,7 @@ export default function CadastroPage() {
           <label style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 12.5, color: "var(--muted)", margin: "6px 0 18px" }}>
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} style={{ marginTop: 3 }} />
             <span>
-              Concordo em iniciar 1 semana grátis. Após o período, autorizo a cobrança automática de <b>R$147/mês</b> no cartão informado, podendo cancelar a qualquer momento pelo painel. Li os{" "}
+              Concordo em iniciar 1 semana grátis. Após o período, autorizo a cobrança automática de <b>R$247/mês</b> no cartão informado, podendo cancelar a qualquer momento pelo painel. Li os{" "}
               <Link href="/termos">Termos</Link> e a <Link href="/privacidade">Privacidade</Link>.
             </span>
           </label>

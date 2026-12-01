@@ -156,7 +156,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         customer: cust.id,
         billingType: "CREDIT_CARD",
-        value: 147,
+        value: 247,
         cycle: "MONTHLY",
         nextDueDate: trialAte.toISOString().slice(0, 10),
         description: "Farol IA — assinatura mensal (após 1 semana grátis)",

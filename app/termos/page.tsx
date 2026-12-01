@@ -210,8 +210,13 @@ export default function TermosPage() {
             taxa de instalação, com um período de teste gratuito de 7 dias. Os
             valores e condições vigentes são os informados no site no momento da
             contratação. As tarifas de mensagem da Meta não estão incluídas na
-            assinatura e são pagas por você diretamente à Meta. Você pode cancelar
-            a qualquer momento; o cancelamento encerra a renovação seguinte e não
+            assinatura e são pagas por você diretamente à Meta. A Farol IA pode
+            reajustar o valor da assinatura periodicamente, a seu critério, em
+            razão de custos de mercado, variação de tributos e custos operacionais
+            e de fornecedores; os reajustes são comunicados com antecedência
+            razoável pelos canais oficiais e, caso você não concorde com o novo
+            valor, pode cancelar antes da sua vigência. Você pode cancelar a
+            qualquer momento; o cancelamento encerra a renovação seguinte e não
             gera multa.
           </p>
         </section>
