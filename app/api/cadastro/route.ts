@@ -121,82 +121,8 @@ export async function POST(request: Request) {
     }
   }
 
-  const ASAAS_KEY = process.env.ASAAS_API_KEY;
-  // Trial SEM cartão: por padrão NÃO cobramos no cadastro. Cartão só na conversão (fim do trial).
-  const chargeAtSignup = process.env.ASAAS_CHARGE_AT_SIGNUP === "true";
-  const ASAAS_BASE =
-    process.env.ASAAS_ENV === "production"
-      ? "https://api.asaas.com/v3"
-      : "https://api-sandbox.asaas.com/v3";
-
-  if (!ASAAS_KEY || !chargeAtSignup) {
-    // Trial sem cartão: cria a conta e vai direto pro painel. Cartão só na conversão.
-    return NextResponse.json({ ok: true, checkoutUrl: null });
-  }
-
-  try {
-    // 3a. Customer no Asaas
-    const custResp = await fetch(`${ASAAS_BASE}/customers`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", access_token: ASAAS_KEY },
-      body: JSON.stringify({
-        name: b.nome,
-        email: b.email,
-        mobilePhone: soDigitos(b.telefone) || undefined,
-        cpfCnpj,
-      }),
-    });
-    const cust = await custResp.json();
-    if (!custResp.ok) throw new Error(cust?.errors?.[0]?.description || "Asaas customer");
-
-    // 3b. 1ª mensalidade promocional: cobrança avulsa de R$47 hoje.
-    const primeiraResp = await fetch(`${ASAAS_BASE}/payments`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", access_token: ASAAS_KEY },
-      body: JSON.stringify({
-        customer: cust.id,
-        billingType: "CREDIT_CARD",
-        value: 47,
-        dueDate: new Date().toISOString().slice(0, 10),
-        description: "Farol IA — 1º mês (promocional)",
-      }),
-    });
-    const primeira = await primeiraResp.json();
-    if (!primeiraResp.ok) throw new Error(primeira?.errors?.[0]?.description || "Asaas 1a cobranca");
-
-    // 3c. Assinatura R$247/mês a partir do 2º mês (nextDueDate = hoje + 1 mês).
-    // TODO(sandbox): garantir que o cartão da 1ª cobrança seja tokenizado e
-    // reaproveitado pela assinatura (creditCardToken) p/ cobrar automático.
-    const proxCobranca = new Date();
-    proxCobranca.setMonth(proxCobranca.getMonth() + 1);
-    const subResp = await fetch(`${ASAAS_BASE}/subscriptions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", access_token: ASAAS_KEY },
-      body: JSON.stringify({
-        customer: cust.id,
-        billingType: "CREDIT_CARD",
-        value: 247,
-        cycle: "MONTHLY",
-        nextDueDate: proxCobranca.toISOString().slice(0, 10),
-        description: "Farol IA — assinatura mensal (após 1º mês promocional de R$47)",
-      }),
-    });
-    const sub = await subResp.json();
-    if (!subResp.ok) throw new Error(sub?.errors?.[0]?.description || "Asaas assinatura");
-
-    // Guarda os IDs no clients.
-    await supabase
-      .from("clients")
-      .update({ asaas_customer_id: cust.id, asaas_subscription_id: sub.id })
-      .eq("user_id", userId);
-
-    // URL onde o cliente informa o cartão (checkout hospedado do Asaas).
-    // CONFIRMAR no sandbox qual campo vem (invoiceUrl da 1ª cobrança / paymentLink).
-    const checkoutUrl = primeira.invoiceUrl || sub.paymentLink || sub.invoiceUrl || null;
-    return NextResponse.json({ ok: true, checkoutUrl });
-  } catch (e) {
-    console.error("[cadastro] asaas:", e instanceof Error ? e.message : e);
-    // Conta criada; pagamento pendente. Vai pro painel e a gente cobra depois.
-    return NextResponse.json({ ok: true, checkoutUrl: null, aviso: "pagamento_pendente" });
-  }
+  // Cadastro é GRÁTIS: cria a conta e vai pro painel. A cobrança (R$47 no 1º mês,
+  // depois R$247/mês) só ocorre na ATIVAÇÃO, após a conta Meta + número estarem
+  // conectados e prontos (fluxo em /conectar + /api/whatsapp/meta).
+  return NextResponse.json({ ok: true, checkoutUrl: null });
 }
