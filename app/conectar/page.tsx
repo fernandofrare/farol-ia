@@ -19,6 +19,11 @@ type Estado = "carregando" | "novo" | "conectando" | "aguardando_nome" | "ativo"
 const META_APP_ID = process.env.NEXT_PUBLIC_META_APP_ID || "";
 const META_CONFIG_ID = process.env.NEXT_PUBLIC_META_CONFIG_ID || "";
 const GRAPH_VERSION = process.env.NEXT_PUBLIC_META_GRAPH_VERSION || "v23.0";
+// Coexistence (conectar o WhatsApp Business app existente por QR, sem tirar o
+// número do app). Flag OFF por padrão: só liga quando NEXT_PUBLIC_WA_COEXISTENCE
+// = "true" (DEV/preview), depois de assinar os webhooks de coexistence na Meta
+// e do motor tratar history/smb_message_echoes. Ver claude/FAROL-IA-COEXISTENCE.md.
+const WA_COEXISTENCE = process.env.NEXT_PUBLIC_WA_COEXISTENCE === "true";
 
 declare global {
   interface Window {
@@ -168,7 +173,11 @@ export default function ConectarPage() {
         config_id: META_CONFIG_ID,
         response_type: "code",
         override_default_response_type: true,
-        extras: { setup: {}, featureType: "", sessionInfoVersion: "3" },
+        extras: {
+          setup: {},
+          featureType: WA_COEXISTENCE ? "whatsapp_business_app_onboarding" : "",
+          sessionInfoVersion: "3",
+        },
       }
     );
   }
