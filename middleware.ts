@@ -37,7 +37,7 @@ function comHeaders(res: NextResponse) {
     "script-src 'self' 'unsafe-inline' https://connect.facebook.net",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
-    `connect-src 'self' ${supabaseUrl} https://*.supabase.co https://graph.facebook.com https://www.facebook.com`,
+    `connect-src 'self' ${supabaseUrl} https://*.supabase.co https://graph.facebook.com https://www.facebook.com https://connect.facebook.net`,
     "img-src 'self' data: blob: https://*.facebook.com",
     "frame-src 'self' https://www.facebook.com https://web.facebook.com",
     "frame-ancestors 'none'",
