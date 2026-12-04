@@ -29,13 +29,17 @@ function comHeaders(res: NextResponse) {
     "max-age=63072000; includeSubDomains; preload"
   );
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
+  // Meta/Facebook: domínios exigidos pelo JS SDK do WhatsApp Embedded Signup.
+  // Sem isso, o CSP bloqueia connect.facebook.net e o botão "Conectar" trava
+  // em "Carregando..." (FB nunca inicializa).
   const csp = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline'",
+    "script-src 'self' 'unsafe-inline' https://connect.facebook.net",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
-    `connect-src 'self' ${supabaseUrl} https://*.supabase.co`,
-    "img-src 'self' data: blob:",
+    `connect-src 'self' ${supabaseUrl} https://*.supabase.co https://graph.facebook.com https://www.facebook.com`,
+    "img-src 'self' data: blob: https://*.facebook.com",
+    "frame-src 'self' https://www.facebook.com https://web.facebook.com",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
