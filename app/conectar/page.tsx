@@ -165,8 +165,11 @@ export default function ConectarPage() {
         if (code) {
           enviarCode(code);
         } else {
-          // Cliente fechou o popup ou não concedeu acesso.
+          // Cliente fechou o popup, cancelou ou não concedeu acesso (ou o fluxo
+          // de coexistence não chegou a conectar um número). Volta pro estado
+          // de início pra não deixar o spinner "Concluindo…" preso na tela.
           setErro("Conexão não concluída. Você pode tentar novamente quando quiser.");
+          setEstado("erro");
         }
       },
       {
@@ -211,7 +214,7 @@ export default function ConectarPage() {
           )}
 
           {/* CONECTANDO */}
-          {estado === "conectando" && (
+          {estado === "conectando" && !erro && (
             <div style={{ display: "flex", alignItems: "center", gap: 10, background: "rgba(251,122,42,.08)", border: "1px solid rgba(251,122,42,.2)", borderRadius: 12, padding: "14px 16px" }}>
               <Icon name="refresh" size={18} style={{ color: "var(--amber)" }} />
               <div style={{ fontSize: 14 }}>Concluindo a conexão com a Meta…</div>
