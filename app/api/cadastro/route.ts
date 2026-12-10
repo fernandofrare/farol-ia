@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase-server";
 import { NextResponse } from "next/server";
+import { checarLimite, ipDaRequisicao } from "@/lib/rate-limit-redis";
 
 // POST /api/cadastro
 // Cria o usuário no Supabase Auth (auto-confirmado), a linha em clients,
@@ -27,6 +28,16 @@ type Body = {
 const soDigitos = (s?: string) => (s || "").replace(/\D/g, "");
 
 export async function POST(request: Request) {
+  // Rate-limit por IP: evita criação em massa de contas / abuso de trial.
+  const ip = ipDaRequisicao(request);
+  const rl = await checarLimite(`cadastro:${ip}`, 5, 60 * 60);
+  if (!rl.permitido) {
+    return NextResponse.json(
+      { erro: "Muitos cadastros deste dispositivo. Tente novamente mais tarde." },
+      { status: 429, headers: { "Retry-After": String(rl.esperaSeg) } }
+    );
+  }
+
   let b: Body;
   try {
     b = (await request.json()) as Body;
