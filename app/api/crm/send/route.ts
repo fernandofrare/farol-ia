@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase-server";
 import { NextResponse } from "next/server";
+import { checarLimite } from "@/lib/rate-limit-redis";
 
 // POST /api/crm/send
 // Envia uma mensagem MANUAL (humana) para o contato via MOTOR -> Evolution,
@@ -11,6 +12,15 @@ export async function POST(request: Request) {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ erro: "Não autenticado." }, { status: 401 });
+
+  // Rate-limit: evita rajada de envios manuais (risco de ban do WhatsApp + custo).
+  const rl = await checarLimite(`crmsend:${user.id}`, 20, 60);
+  if (!rl.permitido) {
+    return NextResponse.json(
+      { erro: "Muitos envios em sequência. Aguarde um momento." },
+      { status: 429, headers: { "Retry-After": String(rl.esperaSeg) } }
+    );
+  }
 
   let conversationId = "";
   let text = "";
