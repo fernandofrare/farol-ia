@@ -43,14 +43,10 @@ export async function POST(request: Request) {
 
   const supabase = createClient();
 
-  // Trial é 1 por CPF/CNPJ: bloqueia se o documento já tem cadastro.
-  const { data: jaCadastrado } = await supabase.rpc("documento_ja_cadastrado", { p_doc: cpfCnpj });
-  if (jaCadastrado) {
-    return NextResponse.json(
-      { erro: "Este CPF/CNPJ já possui cadastro na Farol IA. Faça login para acessar sua conta." },
-      { status: 400 }
-    );
-  }
+  // Trial é 1 por CPF/CNPJ. A unicidade é garantida pelo índice UNIQUE
+  // clients_cpf_cnpj_key e tratada no insert abaixo (erro 23505 -> mensagem "já cadastrado").
+  // O pré-check via RPC foi removido por segurança: a função pública permitia
+  // enumerar quais CPF/CNPJ são clientes da Farol.
 
   // 1. Cria o usuário no Auth (com "Confirm email" desligado, já vem confirmado + sessão nos cookies).
   const { data: signUp, error: authErr } = await supabase.auth.signUp({
